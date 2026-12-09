@@ -1,0 +1,95 @@
+name: Refresh SGLang city
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions: {}
+concurrency:
+  group: sglang-city-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write  # The durable default-branch checkpoint advances at most weekly.
+    outputs:
+      publish: ${{ steps.target.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Check the deployed revision against upstream main
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          upstream=$(gh api repos/sgl-project/sglang/commits/main --jq .sha)
+          site=$(git rev-parse HEAD)
+          url="https://bbuf.github.io/sglang-rings/assets/data/snapshot.json?check=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          publish=true
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]] && curl -fsSL --retry 2 --max-time 15 "$url" -o "$RUNNER_TEMP/live.json"; then
+            if jq -e --arg head "$upstream" --arg site "$site" '.head == $head and .siteRevision == $site' "$RUNNER_TEMP/live.json" >/dev/null; then
+              publish=false
+            fi
+          fi
+          echo "sha=$upstream" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+      - name: Restore the last validated data pair
+        id: restore
+        if: steps.target.outputs.publish == 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: .rings-cache
+          key: rings-v1-${{ hashFiles('scripts/city.py', 'scripts/contributors.py', 'scripts/refresh.py') }}-${{ steps.target.outputs.sha }}
+          restore-keys: |
+            rings-v1-${{ hashFiles('scripts/city.py', 'scripts/contributors.py', 'scripts/refresh.py') }}-
+      - name: Build and validate the current city
+        if: steps.target.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_SHA: ${{ steps.target.outputs.sha }}
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            PYTHONPATH=scripts python3 -c 'import os; from contributors import query_authors; sha = os.environ["UPSTREAM_SHA"]; assert sha in query_authors([sha])'
+          fi
+          python3 scripts/refresh.py --head "$UPSTREAM_SHA" --output _site --cache .rings-cache --checkpoint-if-due
+          git add -- index.html assets/data
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Checkpoint the SGLang city at ${UPSTREAM_SHA:0:10}"
+            git push origin HEAD:main
+          fi
+          python3 scripts/stamp_snapshot.py "$UPSTREAM_SHA" --root _site --site-revision "$(git rev-parse HEAD)"
+          cat _site/assets/data/snapshot.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Cache the validated snapshot
+        if: steps.target.outputs.publish == 'true' && steps.restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .rings-cache
+          key: rings-v1-${{ hashFiles('scripts/city.py', 'scripts/contributors.py', 'scripts/refresh.py') }}-${{ steps.target.outputs.sha }}
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.target.outputs.publish == 'true'
+        with:
+          path: _site
+  deploy:
+    if: needs.build.outputs.publish == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Deploy the verified snapshot
+        id: pages
+        uses: actions/deploy-pages@v5

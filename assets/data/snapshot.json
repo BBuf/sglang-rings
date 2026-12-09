@@ -1,0 +1,9 @@
+{
+  "head": "b9903537f84872b1c65892920a3f5b49d962b3e9",
+  "date": "2026-12-09",
+  "commits": 24510,
+  "sha256": {
+    "rings.js": "482da94386903d9cefd77c186e878d7de336f480cf1b3cda5e3647573da54855",
+    "lookup.js": "1c522bde4bbbe7a4610ef4899702f85aa14e08c9f60df33602edf4b9907bff6e"
+  }
+}

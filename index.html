@@ -148,7 +148,8 @@
       #tl { flex: 1; min-width: 60px; height: 22px; accent-color: var(--orange); cursor: pointer; }
       .when { flex: none; min-width: 112px; }
       .when b { display: block; font: 700 21px/1 var(--serif); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
-      .when span { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); }
+      .when span, .when a, .when button { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); }
+      .when a, .when button { border: 0; background: transparent; padding: 0; text-underline-offset: .2em; text-decoration: underline; }
       .ctrs { display: flex; gap: 20px; flex: none; }
       .ctrs div b { display: block; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
       .ctrs div span { display: block; font-size: 11.5px; color: var(--mute); white-space: nowrap; }
@@ -285,7 +286,11 @@
         <svg class="pl" viewBox="0 0 14 14"><path d="M3 1.2v11.6L12.5 7z" /></svg>
         <svg class="pa" viewBox="0 0 14 14"><path d="M2.5 1.5h3.2v11H2.5zM8.3 1.5h3.2v11H8.3z" /></svg>
       </button>
-      <div class="when"><b id="r-date"></b><span id="r-day"></span></div>
+      <div class="when">
+        <b id="r-date"></b><span id="r-day"></span>
+        <a id="r-source" target="_blank" rel="noopener" data-i18n="latestCommit" hidden></a>
+        <button id="refresh-snapshot" type="button" data-i18n="loadUpdate" hidden></button>
+      </div>
       <input id="tl" type="range" min="0" max="1000" step="1" value="1000" aria-label="Timeline" />
       <div class="ctrs">
         <div><b id="r-commits"></b><span data-i18n="cCommits"></span></div>
@@ -315,10 +320,10 @@
     <div id="loading">Building the city…</div>
 
     <script src="assets/vendor/three.min.js?v=ccabb6c3b0"></script>
-    <script src="assets/data/rings.js?v=232d1c2505"></script>
-    <script src="assets/data/lookup.js?v=bb2959735d"></script>
+    <script src="assets/data/rings.js?v=b9903537f84872b1c65892920a3f5b49d962b3e9-482da9438690"></script>
+    <script src="assets/data/lookup.js?v=b9903537f84872b1c65892920a3f5b49d962b3e9-1c522bde4bbb"></script>
     <script src="assets/rings/city.js?v=9fe4edc51b"></script>
     <script src="assets/rings/extras.js?v=694d642ca8"></script>
-    <script src="assets/rings/explore.js?v=ac03eebf46"></script>
+    <script src="assets/rings/explore.js?v=bdb9cabcf7"></script>
   </body>
 </html>
