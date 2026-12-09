@@ -1,6 +1,10 @@
 # Tree Rings of an Open-Source Project · 一个开源项目的年轮
 
-**https://bbuf.github.io/sglang-rings/**
+[![SGLang’s git history as a city of buildings arranged in concentric rings. Open the interactive map.](assets/brand/og.jpg)](https://bbuf.github.io/sglang-rings/?lang=en)
+
+**[Find your buildings](https://bbuf.github.io/sglang-rings/?lang=en)** · [Explore BBuf’s contributions](https://bbuf.github.io/sglang-rings/?u=BBuf&lang=en) · [Watch the film](https://www.bilibili.com/video/BV1VmWL6fEWE)
+
+Enter a GitHub username in the map to find files that contributor built or changed. The city covers SGLang’s main branch through [November 11, 2026](https://github.com/sgl-project/sglang/commit/a93e89fd4).
 
 The git history of [sgl-project/sglang](https://github.com/sgl-project/sglang), drawn as a city you can walk around.
 Every file is a building, and the more lines it has, the taller it stands. Each month the city grows one ring outward.
