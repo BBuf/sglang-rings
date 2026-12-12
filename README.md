@@ -29,6 +29,21 @@ It has sound: press play and the film's score follows the timeline, and hovering
 
 ## How the city stays current
 
+The date alone cannot distinguish two updates on the same day. At the end of
+the timeline, the short SHA links to the revision in the loaded map. Open
+**?** to compare that revision with SGLang main. The checked-in weekly
+checkpoint can be older than the public deployment.
+
+Run `python3 scripts/check_publication.py` to fetch the public Pages manifest,
+verify both versioned bundles against its SHA-256 digests and compare the
+published revision with the current upstream SHA. The comparison link pins
+both revisions. This uses a public GitHub API request. With `--require-current`,
+different revisions return exit code 1. An unavailable or inconsistent
+deployment returns 2. A differing SHA can indicate a scheduled update is pending.
+
+时间线末尾的短哈希指向当前地图的提交。在问号菜单里可以对比上游主分支。核验线上内容请看 Pages 发布的快照，仓库里的每周存档可能较早。
+
+
 GitHub Actions checks SGLang every 15 minutes. When main advances, the job replays new commits, resolves linked authors and co-authors, checks the resulting file paths against Git, and deploys the city and contributor index together. The map displays the upstream commit date. A tab that stays open offers to load new data when another snapshot is available. Scheduled runs can be delayed by GitHub.
 
 地图每 15 分钟检查一次 SGLang 主分支。页面上的日期对应已发布快照所含的最新提交，点击即可核对。影片、博客标记和周边项目保留了原版的历史视角。

@@ -33,7 +33,7 @@
       changedBy: "Changed by {p} contributors in {c} commits", open: "Open on GitHub", birth: "Commit that built it", back: "Back to @{u}",
       tipBuilt: "built by @{u}", tipTouched: "changed by @{u}", unlinked: "an account that is not linked",
       hintMouse: "Drag to rotate · scroll to zoom · right-drag to move", hintTouch: "Drag to rotate · pinch to zoom · two fingers to move",
-      latestCommit: "Latest commit ↗", loadUpdate: "Load new data",
+      latestCommit: "Snapshot ↗", loadUpdate: "Load new data",
       cCommits: "commits", cPeople: "contributors", cFiles: "files", cLines: "lines", play: "Play", pause: "Pause",
       legend: "Roof color = area of the repo", milestones: "Milestones", lang: "中文", about: "About", close: "Close", soundOn: "Sound is on", soundOff: "Sound is off", soundWait: "Sound starts after your first click",
       files: "files", download: "Download image", shareHint: "On a phone, press and hold the image to save it.", cardFirst: "first building",
@@ -44,6 +44,7 @@
          <h2>Finding yourself</h2>
          <p>Type your GitHub username. A building is <b>built</b> by you when the file first appeared in one of your commits, and <b>changed</b> by you when one of your commits touched it. Co-authors count. The highlighted ring is the month of your first commit.</p>
          <h2>Data</h2>
+         <p><a href="${REPO}/compare/${M.head}...main" target="_blank" rel="noopener">Compare this snapshot with SGLang main ↗</a></p>
          <p>The city follows the main branch through <a href="${REPO}/commit/${M.head}" target="_blank" rel="noopener">${M.d1} UTC (${M.head.slice(0, 9)})</a>, with ${fmt(M.commits)} first-parent commits and ${fmt(M.people)} contributors. The film, blog pins, milestones, and surrounding towns reflect the original edition. Contributors are GitHub accounts, with bots and AI accounts left out. Commits whose email is not linked to an account cannot be matched to a person.</p>
          <h2>Sound</h2>
          <p>Press play and the film's score follows the timeline: the plucked notes get louder when more commits land, bells mark milestones, and a low gong marks each New Year. Hovering, clicking a building and finding a contributor play the same instruments. The speaker button turns it all off.</p>
@@ -63,7 +64,7 @@
       changedBy: "{p} 位贡献者在 {c} 次提交里改过它", open: "在 GitHub 上打开", birth: "盖起它的那次提交", back: "回到 @{u}",
       tipBuilt: "@{u} 盖的", tipTouched: "@{u} 改过", unlinked: "没有关联账号的作者",
       hintMouse: "拖动旋转 · 滚轮缩放 · 右键拖动平移", hintTouch: "单指旋转 · 双指缩放和平移",
-      latestCommit: "最新提交 ↗", loadUpdate: "加载新数据",
+      latestCommit: "快照提交 ↗", loadUpdate: "加载新数据",
       cCommits: "次提交", cPeople: "位贡献者", cFiles: "个文件", cLines: "行代码", play: "播放", pause: "暂停",
       legend: "屋顶颜色：代码所在的分区", milestones: "大事记", lang: "EN", about: "说明", close: "关闭", soundOn: "声音已开", soundOff: "声音已关", soundWait: "点一下页面后开始有声音",
       files: "个文件", download: "下载图片", shareHint: "手机上长按图片即可保存。", cardFirst: "第一栋楼",
@@ -74,6 +75,7 @@
          <h2>找到自己</h2>
          <p>输入你的 GitHub 用户名。文件第一次出现在你的提交里，这栋楼就算你<b>盖的</b>；你的提交改动过它，就算你<b>改过</b>。co-author 也算。亮起的那一环是你第一次提交所在的月份。</p>
          <h2>数据</h2>
+         <p><a href="${REPO}/compare/${M.head}...main" target="_blank" rel="noopener">对比当前快照与 SGLang 主分支 ↗</a></p>
          <p>城市记录 main 分支截至 <a href="${REPO}/commit/${M.head}" target="_blank" rel="noopener">${M.d1} UTC（${M.head.slice(0, 9)}）</a> 的历史，沿第一父链统计，共 ${fmt(M.commits)} 次提交和 ${fmt(M.people)} 位贡献者。影片、博客图钉、里程碑和城外小城沿用原版内容。贡献者按 GitHub 账号统计，不含机器人和 AI 账号。提交邮箱没有关联账号的，对应不到人。</p>
          <h2>声音</h2>
          <p>按播放键，影片的配乐会跟着时间轴走：提交越密拨弦越响，铃声是里程碑，低沉的锣声是新年。悬停、点楼、找到贡献者时响的也是同一套乐器。右上角的喇叭按钮可以全部关掉。</p>
@@ -676,6 +678,7 @@
   const slider = $("tl"), playBtn = $("play");
   const sourceLink = $("r-source"), updateButton = $("refresh-snapshot");
   sourceLink.href = REPO + "/commit/" + M.head;
+  sourceLink.title = M.head;
   updateButton.addEventListener("click", () => location.reload());
 
   // An open tab keeps its place. Offer a reload when Pages has published a newer pair of data files.
@@ -721,6 +724,8 @@
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     document.body.classList.toggle("zh", lang === "zh");
     document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.dataset.i18n); });
+    sourceLink.textContent = M.head.slice(0, 9) + " ↗";
+    sourceLink.setAttribute("aria-label", t("latestCommit") + " " + M.head.slice(0, 9));
     document.querySelectorAll("[data-i18n-ph]").forEach((n) => { n.placeholder = t(n.dataset.i18nPh); });
     document.querySelectorAll("[data-i18n-title]").forEach((n) => { n.title = t(n.dataset.i18nTitle); n.setAttribute("aria-label", t(n.dataset.i18nTitle)); });
     $("about-body").innerHTML = t("aboutHtml");
