@@ -1,9 +1,9 @@
 {
-  "head": "ae320d33ece3e9df38b74895810b3fc8642cabc8",
-  "date": "2026-12-16",
-  "commits": 25160,
+  "head": "67121d9b887809830da3cd314fcf04f635f80d2b",
+  "date": "2026-12-23",
+  "commits": 25754,
   "sha256": {
-    "rings.js": "420ce523fea3c522f64887196761c29daaa6bfb617330e52c0b2079a388ace02",
-    "lookup.js": "f163a037c13f039683ae890c3fd40b8f3e861ebb9ae73377888f2437d1cd5502"
+    "rings.js": "ced96e67d727e87d3dcbad134cf270ec05149c7c6d52dd0d47f97fc0d12db4d4",
+    "lookup.js": "a5198f8c89eaf8ec0ad1cd6323d04eccbb2969f1667cf4ec2f2e519143cf8d2a"
   }
 }
